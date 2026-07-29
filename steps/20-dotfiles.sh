@@ -2,11 +2,12 @@
 # Step: clone the dotfiles and stow them. Needs git + stow (installed in step 10).
 
 step_dotfiles() {
-  local repo="${DOTFILES_REPO:-https://github.com/phillhood/.dotfiles.git}"
-  local branch="${DOTFILES_BRANCH:-stow}"
-  local dest="$HOME/.dotfiles"
+  local repo="$DOTFILES_REPO"
+  local branch="$DOTFILES_BRANCH"
+  local dest="$DOTFILES_DIR"
   if [ ! -d "$dest/.git" ]; then
     info "cloning dotfiles ($repo @ $branch)"
+    mkdir -p "$(dirname "$dest")"
     git clone --branch "$branch" "$repo" "$dest"
   else
     info "dotfiles already present at $dest (skipping clone)"

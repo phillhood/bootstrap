@@ -5,15 +5,16 @@ set -euo pipefail
 # stows the dotfiles. Safe to re-run.
 #
 # Usage: ./install.sh
-# Env: DOTFILES_REPO=<url>, DOTFILES_BRANCH=<name>
+# Env: DOTFILES_REPO=<url>, DOTFILES_BRANCH=<name>, DOTFILES_DIR=<path>
 
 usage() {
   cat <<'EOF'
 Usage: install.sh [--help]
   --help       show this help
 Env:
-  DOTFILES_REPO=<url>     dotfiles repo to clone (default: phillhood/.dotfiles)
-  DOTFILES_BRANCH=<name>  branch to clone (default: stow)
+  DOTFILES_REPO=<url>     dotfiles repo to clone (default: phillhood/dotfiles)
+  DOTFILES_BRANCH=<name>  branch to clone (default: main)
+  DOTFILES_DIR=<path>     clone destination (default: ~/Dev/phillhood/dotfiles)
 EOF
 }
 

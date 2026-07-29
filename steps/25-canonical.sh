@@ -2,11 +2,11 @@
 # Step: apply non-stowed "canonical" configs from the dotfiles repo.
 # These are files a tool/plugin rewrites at runtime, so they aren't stowed (a symlink
 # would just churn/break). Instead we MERGE our canonical values into the live file,
-# preserving whatever the tool generated. Runs after step_dotfiles (needs ~/.dotfiles)
+# preserving whatever the tool generated. Runs after step_dotfiles (needs $DOTFILES_DIR)
 # and needs jq (installed in step_packages).
 
 step_canonical() {
-  local base="$HOME/.dotfiles/tools/canonical"
+  local base="$DOTFILES_DIR/tools/canonical"
   [ -d "$base" ] || { info "no tools/canonical/ dir in dotfiles; skipping"; return 0; }
 
   # ~/.claude/settings.json: deep-merge our prefs ON TOP of the live file, so a

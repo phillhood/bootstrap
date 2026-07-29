@@ -1,7 +1,7 @@
 # bootstrap
 
 Fresh-machine provisioner for Arch Linux. Installs packages, then clones and stows
-[phillhood/.dotfiles](https://github.com/phillhood/.dotfiles). Idempotent — safe to re-run.
+[phillhood/dotfiles](https://github.com/phillhood/dotfiles). Idempotent — safe to re-run.
 
 One-way dependency: this repo provisions the machine and deploys the dotfiles; the dotfiles
 repo does only symlink management and knows nothing about this one.
@@ -27,7 +27,7 @@ Run as your normal user (not root); it uses `sudo` where needed.
 ## What it does
 
 1. Install `yay` + packages (`packages/*.txt`): zsh, stow, and the CLI/docker/Kubernetes toolchain.
-2. Clone `phillhood/.dotfiles` → `~/.dotfiles` and `make install` (stow symlinks).
+2. Clone `phillhood/dotfiles` → `~/Dev/phillhood/dotfiles` and `make install` (stow symlinks).
 3. Apply non-stowed `tools/canonical/` configs — merges `tools/canonical/.claude/settings.json` into
    the live `~/.claude/settings.json` (deep-merge via `jq`, so plugin-generated keys are preserved).
 4. Set the login shell to zsh.
@@ -39,8 +39,13 @@ Run as your normal user (not root); it uses `sudo` where needed.
 
 | Env | Default | Purpose |
 | --- | --- | --- |
-| `DOTFILES_REPO` | `https://github.com/phillhood/.dotfiles.git` | dotfiles repo to clone |
-| `DOTFILES_BRANCH` | `stow` | branch to clone |
+| `DOTFILES_REPO` | `https://github.com/phillhood/dotfiles.git` | dotfiles repo to clone |
+| `DOTFILES_BRANCH` | `main` | branch to clone |
+| `DOTFILES_DIR` | `~/Dev/phillhood/dotfiles` | clone destination |
+
+The canonical dotfiles remote is the self-hosted forge (`forge.home`); GitHub is the public
+copy bootstrap clones from, since a fresh machine has no SSH key and no LAN route. Push
+`main` to both, or a new machine provisions from a stale tree.
 
 ## Extending to other distros
 
