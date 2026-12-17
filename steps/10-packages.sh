@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step: install packages. Consumes lib/distro.sh (ensure_aur_helper, pkg_install)
+# Step: install packages. Consumes lib/distro.sh (pkg_prepare, pkg_install)
 # and packages/*.txt. Requires BOOTSTRAP_DIR to be set.
 
 # Print package names from the given files, stripping #-comments and blank lines.
@@ -16,7 +16,7 @@ _read_packages() {
 }
 
 step_packages() {
-  ensure_aur_helper
+  pkg_prepare
   local dir="$BOOTSTRAP_DIR/packages"
   local files=("$dir/core.txt" "$dir/cli.txt" "$dir/docker.txt" "$dir/k8s.txt")
   local f

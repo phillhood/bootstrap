@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Fresh-machine provisioner for Arch Linux. Installs packages, then clones and
+# Fresh-machine provisioner for Arch Linux and Ubuntu. Installs packages, then clones and
 # stows the dotfiles. Safe to re-run.
 #
 # Usage: ./install.sh
@@ -15,6 +15,7 @@ Env:
   DOTFILES_REPO=<url>     dotfiles repo to clone (default: phillhood/dotfiles)
   DOTFILES_BRANCH=<name>  branch to clone (default: main)
   DOTFILES_DIR=<path>     clone destination (default: ~/Dev/phillhood/dotfiles)
+  DOTFILES_PROFILE=<name> personal | work (default: the dotfiles' saved profile, else personal)
 EOF
 }
 
@@ -37,7 +38,15 @@ if [ -z "$BOOTSTRAP_DIR" ] || [ ! -d "$BOOTSTRAP_DIR/lib" ]; then
   fi
   export BOOTSTRAP_REEXEC=1
   echo "==> fetching bootstrap repo (running detached)" >&2
-  command -v git >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm git
+  if ! command -v git >/dev/null 2>&1; then
+    if command -v pacman >/dev/null 2>&1; then
+      sudo pacman -S --needed --noconfirm git
+    elif command -v apt-get >/dev/null 2>&1; then
+      sudo apt-get update && sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y git ca-certificates
+    else
+      echo "error: install git first" >&2; exit 1
+    fi
+  fi
   BOOTSTRAP_DIR="${BOOTSTRAP_REPO_DIR:-$HOME/Dev/phillhood/bootstrap}"
   if [ ! -d "$BOOTSTRAP_DIR/.git" ]; then
     git clone --depth 1 "${BOOTSTRAP_REPO:-https://github.com/phillhood/bootstrap.git}" "$BOOTSTRAP_DIR"
@@ -57,7 +66,9 @@ done
 
 require_not_root
 detect_distro
+export PATH="$HOME/.local/bin:$PATH"
 run_step "Packages" step_packages
+run_step "Extra tools" step_extras
 run_step "Dotfiles" step_dotfiles
 run_step "Canonical config" step_canonical
 run_step "Default shell" step_shell
