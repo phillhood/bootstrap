@@ -4,6 +4,7 @@
 DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/phillhood/dotfiles.git}"
 DOTFILES_BRANCH="${DOTFILES_BRANCH:-main}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dev/phillhood/dotfiles}"
+DOTFILES_PROFILE="${DOTFILES_PROFILE:-}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*" >&2; }
 warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*" >&2; }

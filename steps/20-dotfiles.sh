@@ -12,6 +12,11 @@ step_dotfiles() {
   else
     info "dotfiles already present at $dest (skipping clone)"
   fi
-  info "stowing dotfiles (make install)"
-  make -C "$dest" install
+  if [ -n "$DOTFILES_PROFILE" ]; then
+    info "stowing dotfiles (make install PROFILE=$DOTFILES_PROFILE)"
+    make -C "$dest" install PROFILE="$DOTFILES_PROFILE"
+  else
+    info "stowing dotfiles (make install)"
+    make -C "$dest" install
+  fi
 }
